@@ -1,0 +1,6 @@
+body{margin:0;color:#242f2c;background:#f6f6f1;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(100% - 2rem,1000px);margin:auto}header{padding:1rem 0}main{padding-bottom:2rem}
+a{color:#005b4c}.controls{display:flex;gap:.8rem;flex-wrap:wrap;margin:1rem 0 1.3rem}
+.controls a{padding:.55rem .8rem;border:1px solid #aeb9af;border-radius:4px;background:white}
+.viewer{width:100%;height:min(78vh,1050px);min-height:520px;border:1px solid #b8c2ba;background:#fff}
+@media(max-width:600px){.viewer{height:74vh;min-height:430px}}
