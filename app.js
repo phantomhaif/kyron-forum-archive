@@ -19,6 +19,20 @@ async function checked(url){
 function listPage(){
   document.title='Технический форум Kyron Clan — архив';
   main.replaceChildren(el('h1','Технический форум'),el('p',number(topics.size)+' тем · '+number(catalog.topics.reduce((n,t)=>n+t[4],0))+' сообщений','meta'));
+  const guides=el('section','','repair-documents-home');
+  guides.append(el('h2','Руководства по ремонту'));
+  guides.append(el('p','Быстрый доступ к сохранённым инструкциям для ремонта Kyron.'));
+  const cards=el('div','','repair-guides');
+  const release='https://github.com/phantomhaif/kyron-forum-archive/releases/download/repair-documents-2026-11/';
+  for(const item of [
+    ['АКПП DSI6 (M78)','16 страниц · 2 МБ','manual-m78.html',release+'DSI6.M78.pdf','#t/25193/11/900000001'],
+    ['Руководство по ремонту Kyron','461 страница · 398 МБ','manual-repair.html',release+'Kyron.pdf','#t/22/1/900000002']
+  ]){
+    const card=el('article','','repair-guide'),title=el('h3',item[0]),meta=el('p',item[1],'meta'),actions=el('p');
+    actions.append(link('Открыть просмотрщик',item[2]),document.createTextNode(' · '),link('Скачать PDF',item[3]),document.createTextNode(' · '),link('Тема форума',item[4]));
+    card.append(title,meta,actions);cards.append(card);
+  }
+  guides.append(cards);
   const controls=el('div','','controls'),query=el('input'),forum=el('select'),mode=el('select'),out=el('div');
   query.type='search';query.placeholder='Например, раздатка или D20DT';query.value=searchMode==='titles'?searchText:bodyQuery;
   mode.append(new Option('В названиях тем','titles'),new Option('В тексте сообщений','body'));mode.value=searchMode;
@@ -30,7 +44,7 @@ function listPage(){
   for(const [title,node] of [['Поиск по форуму',query],['Где искать',mode],['Раздел',forum]]){
     const label=el('label',title);label.append(node);controls.append(label);
   }
-  main.append(controls,out);
+  main.append(guides,controls,out);
   let searchVersion=0,timer;
   async function update(){
     const version=++searchVersion;
